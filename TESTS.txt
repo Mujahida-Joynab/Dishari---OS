@@ -1,0 +1,3 @@
+Local Node 24, SQLite and Chromium tests. No real Cloudflare AI requests or production deployment.
+Passed test.mjs, roles.mjs, teacher-test.py, access-test.py, upgrade-test.mjs and quota-test.mjs. Browser tested at 375px and desktop. AI draft provider mocked.
+Run npm ci, npm run build, npm run db, then node local-test.mjs in an isolated test checkout. Use a separate terminal to run each test. Browser needs Python Playwright and BROWSER_PATH. Do not run test fixtures against production.

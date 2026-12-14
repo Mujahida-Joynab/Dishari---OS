@@ -1,0 +1,23 @@
+from playwright.sync_api import sync_playwright
+from PIL import Image, ImageDraw,ImageFont
+im=Image.new('RGB',(620,115),'white');ImageDraw.Draw(im).text((15,18),'What is a cell?',font=ImageFont.truetype('DejaVuSans.ttf',58),fill='black');im.save('question-test.png')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=__import__('os').environ.get('BROWSER_PATH'),args=['--no-sandbox'])
+ t=b.new_page(viewport={'width':375,'height':800});t.set_default_timeout(9000)
+ t.on('pageerror',lambda e:print('error',str(e)[:180],flush=True))
+ t.on('console',lambda e:print(e.text[:170],flush=True) if e.type=='error' else None)
+ t.goto('http://localhost:8788',wait_until='networkidle')
+ print(t.title(),t.evaluate('document.body.scrollWidth'))
+ t.select_option('#language','en');t.wait_for_selector('html[lang=en]')
+ t.click('#roles');t.click('.gate.student');t.click('a[href="#student/register"]')
+ t.fill('input[name=name]','Demo');t.click('#portal button.primary')
+ t.wait_for_selector('#portal code');key=t.inner_text('#portal code');t.click('[data-op=saved]')
+ t.click('[data-tab="2"]');t.click('#portal form summary')
+ t.set_input_files('#photo','question-test.png');t.click('[data-op=ocr]')
+ t.wait_for_selector('text=Check the text before sending',timeout=25000)
+ print('OCR',t.input_value('[name=question]'))
+ t.click('[data-tab="1"]')
+ t.fill('[name=answer]','Cell exercise');t.click('[data-act=submit] button');t.click('#portal article details summary');t.wait_for_selector('text=Cell exercise')
+ t.click('[data-op=logout]');t.click('.gate.student')
+ t.fill('[name=key]',key);t.click('#portal button.primary');t.click('#portal article details summary');t.wait_for_selector('text=Cell exercise')
+ print('PASS browser',t.evaluate('document.body.scrollWidth'))

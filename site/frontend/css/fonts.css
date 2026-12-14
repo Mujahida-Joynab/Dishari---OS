@@ -1,0 +1,9 @@
+@font-face{font-family:Trail;src:local("NotoSansBengali-Regular"),url(../assets/fonts/NotoSansBengali-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Trail;src:local("NotoSansBengali-Bold"),url(../assets/fonts/NotoSansBengali-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Trail;src:local("NotoSansDevanagari-Regular"),url(../assets/fonts/NotoSansDevanagari-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Trail;src:local("NotoSansDevanagari-Bold"),url(../assets/fonts/NotoSansDevanagari-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Trail;src:local("NotoSansChakma-Regular"),url(../assets/fonts/NotoSansChakma-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+11100-1114F}
+@font-face{font-family:Trail;src:local("NotoSansMyanmar-Regular"),url(../assets/fonts/NotoSansMyanmar-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+1000-109F}
+@font-face{font-family:Trail;src:local("NotoSansOlChiki-Regular"),url(../assets/fonts/NotoSansOlChiki-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+1C50-1C7F}
+@font-face{font-family:Trail;src:url(../assets/fonts/NotoSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-024F}
+@font-face{font-family:Trail;src:url(../assets/fonts/NotoSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-024F}

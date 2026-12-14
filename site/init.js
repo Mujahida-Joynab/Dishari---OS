@@ -1,0 +1,1 @@
+try{let r=document.documentElement;r.dataset.theme=localStorage.getItem('dishari.theme')==='dark'?'dark':'light';if(!r.hasAttribute('data-student-low')&&localStorage.getItem('dishari.lowData')!==null)r.dataset.lowData=['1','true'].includes(localStorage.getItem('dishari.lowData'))?'1':'0'}catch{}
